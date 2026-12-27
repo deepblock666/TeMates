@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "temates"
+version = "0.1.0"
+description = "TeMates - Teams 会议录音、转写与智能纪要（类腾讯会议纪要）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "deepblock666" }]
+dependencies = []
+
+[project.optional-dependencies]
+asr = ["faster-whisper>=1.0"]
+record = ["sounddevice>=0.4", "numpy>=1.24"]
+all = ["faster-whisper>=1.0", "sounddevice>=0.4", "numpy>=1.24"]
+
+[project.scripts]
+temates = "temates.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
